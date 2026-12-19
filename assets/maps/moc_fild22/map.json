@@ -1,0 +1,31 @@
+{
+  "name": "moc_fild22",
+  "models": "models.json",
+  "ambient": "ambient.json",
+  "collision": {
+    "file": "walk.bin",
+    "w": 400,
+    "h": 400
+  },
+  "altitude": {
+    "file": "altitude.bin",
+    "w": 400,
+    "h": 400
+  },
+  "width": 200,
+  "height": 200,
+  "lightmapCell": 6,
+  "atlas": "atlas.png",
+  "cells": "cells.bin",
+  "heights": "heights.bin",
+  "walls": "walls.bin",
+  "zoom": 10,
+  "shadow": "shadow.png",
+  "light": "light.png",
+  "minimap": "minimap.png",
+  "warps": [],
+  "start": [
+    194,
+    109
+  ]
+}
