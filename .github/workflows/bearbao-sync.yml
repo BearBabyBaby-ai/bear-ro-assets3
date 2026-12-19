@@ -1,0 +1,29 @@
+name: 熊寶 素材同步
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bearbao-sync.yml', '.github/bearbao-fetch-part.mjs']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bearbao-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node .github/bearbao-fetch-part.mjs
+      - name: 存進程式庫
+        run: |
+          git config user.name bearbao-bot; git config user.email bot@users.noreply.github.com
+          git add -A assets .nojekyll
+          if git diff --cached --quiet; then echo 沒有變動; exit 0; fi
+          git commit -qm "熊寶素材同步 $(date -u +%F)"
+          git config http.postBuffer 2147483648
+          git push origin HEAD:main
