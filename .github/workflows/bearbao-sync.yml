@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
     paths: ['.github/workflows/bearbao-sync.yml', '.github/bearbao-fetch-part.mjs']
+  schedule:
+    # 每天台灣時間凌晨 4:23 同步素材（私服更新抓完之後）
+    - cron: '23 20 * * *'
   workflow_dispatch:
 permissions:
   contents: write
